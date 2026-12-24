@@ -1541,3 +1541,509 @@ a {
   .lightbox-stage { padding: 8px 14px; }
   .lb-nav { width: 38px; height: 38px; }
 }
+
+/* ============================================================
+   Romantic "S" Love Highlight System & Owner Auth UI
+   Every "S" / "s" glows in rose-gold & champagne harmony
+   ============================================================ */
+:root {
+  --font-script: 'Great Vibes', 'Playfair Display', Georgia, cursive;
+}
+
+[data-theme="dark"] {
+  --s-rose: #f6a6b2;
+  --s-rose-bright: #ffd3da;
+  --s-gold: #e6c57f;
+  --s-heart: #f2748b;
+  --s-glow: rgba(246, 166, 178, 0.48);
+  --s-glow-strong: rgba(242, 116, 139, 0.68);
+  --s-gradient: linear-gradient(135deg, #ffd8de 0%, #f49dad 48%, #e6c57f 100%);
+  --s-card-bg: radial-gradient(circle at 22% 50%, rgba(242, 116, 139, 0.14), transparent 55%),
+               radial-gradient(circle at 82% 20%, rgba(210, 178, 116, 0.14), transparent 52%),
+               #141417;
+}
+
+[data-theme="light"] {
+  --s-rose: #b83254;
+  --s-rose-bright: #d44267;
+  --s-gold: #9a7432;
+  --s-heart: #c92f56;
+  --s-glow: rgba(184, 50, 84, 0.24);
+  --s-glow-strong: rgba(184, 50, 84, 0.42);
+  --s-gradient: linear-gradient(135deg, #9d1e42 0%, #c93b60 52%, #9a7432 100%);
+  --s-card-bg: radial-gradient(circle at 22% 50%, rgba(201, 59, 96, 0.09), transparent 55%),
+               radial-gradient(circle at 82% 20%, rgba(154, 116, 50, 0.10), transparent 52%),
+               #fbf7f0;
+}
+
+/* Keep luminous blush-rose & champagne S on always-dark photo scrims (Hero, Chapter Cards, Lightbox) even in Light Theme */
+.hero,
+.chapter-card-overlay,
+.lightbox,
+.photo-overlay {
+  --s-rose: #f6a6b2;
+  --s-rose-bright: #ffd3da;
+  --s-gold: #e6c57f;
+  --s-heart: #ff6b8b;
+  --s-glow: rgba(246, 166, 178, 0.5);
+  --s-glow-strong: rgba(242, 116, 139, 0.72);
+  --s-gradient: linear-gradient(135deg, #ffe0e5 0%, #f6a2b1 48%, #ebd08c 100%);
+}
+
+.s-word {
+  white-space: nowrap;
+}
+
+/* Inline highlighted "s" & "S" everywhere across the website */
+.s-love {
+  position: relative;
+  display: inline;
+  font-weight: 600;
+  background-image: var(--s-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 6px var(--s-glow));
+  transition: filter 0.3s ease;
+}
+
+/* Uppercase "S" gets extra calligraphic editorial presence without causing mid-word line breaks */
+.s-love-cap {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.12em;
+  line-height: 1;
+  padding-inline: 0.03em 0.08em;
+  white-space: nowrap;
+  filter: drop-shadow(0 0 10px var(--s-glow-strong));
+}
+
+/* Delicate floating heart spark positioned cleanly without breaking words */
+.brand-title .s-love-cap,
+.hero-title .s-love-cap,
+.section-title .s-love-cap,
+.for-s-title .s-love-cap,
+.chapter-name .s-love-cap,
+.upload-banner-title .s-love-cap,
+.lb-title .s-love-cap {
+  position: relative;
+  display: inline-block;
+  margin-right: 0.08em;
+}
+
+.brand-title .s-love-cap::after,
+.hero-title .s-love-cap::after,
+.section-title .s-love-cap::after,
+.for-s-title .s-love-cap::after,
+.chapter-name .s-love-cap::after,
+.upload-banner-title .s-love-cap::after,
+.lb-title .s-love-cap::after {
+  content: '♥';
+  position: absolute;
+  top: -0.22em;
+  right: -0.24em;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 0.34em;
+  line-height: 1;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--s-heart);
+  -webkit-text-fill-color: var(--s-heart);
+  filter: drop-shadow(0 0 6px var(--s-glow-strong));
+  pointer-events: none;
+  animation: heartPulse 2.4s ease-in-out infinite;
+}
+
+/* Keep S legible on gold primary buttons */
+.btn-primary .s-love {
+  background-image: none;
+  color: #fff6f7;
+  -webkit-text-fill-color: #fff6f7;
+  text-shadow: 0 0 8px rgba(155, 22, 54, 0.55);
+  filter: none;
+  font-weight: 700;
+}
+
+[data-theme="dark"] .btn-primary .s-love {
+  color: #4f0a1d;
+  -webkit-text-fill-color: #4f0a1d;
+  text-shadow: 0 0 10px rgba(255, 214, 222, 0.85);
+}
+
+/* Hero Monogram Crest */
+.hero-s-crest {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(246, 166, 178, 0.48);
+  background: radial-gradient(circle at 35% 30%, rgba(246, 166, 178, 0.22), rgba(12, 12, 14, 0.72));
+  backdrop-filter: blur(10px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 0 32px rgba(242, 116, 139, 0.32), inset 0 0 18px rgba(230, 197, 127, 0.22);
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+  animation: sGlowBreath 3.6s ease-in-out infinite;
+}
+
+.hero-s-crest:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 44px rgba(242, 116, 139, 0.52), inset 0 0 22px rgba(230, 197, 127, 0.32);
+}
+
+.hero-s-crest .crest-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px dashed rgba(230, 197, 127, 0.5);
+  animation: slowSpin 18s linear infinite;
+}
+
+.hero-s-crest .crest-letter {
+  font-family: var(--font-script);
+  font-size: 46px;
+  line-height: 1.25;
+  padding: 0.2em 0.3em;
+  background-image: linear-gradient(135deg, #ffe2e6 0%, #f6a6b2 48%, #e6c57f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 12px rgba(246, 166, 178, 0.65));
+  transform: translate(-1px, 3px);
+}
+
+.hero-s-crest .crest-heart {
+  position: absolute;
+  top: 6px;
+  right: 9px;
+  font-size: 13px;
+  color: #ff6b8b;
+  filter: drop-shadow(0 0 8px rgba(255, 107, 139, 0.85));
+  animation: heartPulse 1.8s ease-in-out infinite;
+}
+
+/* Dedicated "Always S" Love Tribute Section */
+.for-s-section {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: clamp(48px, 6vw, 84px) clamp(18px, 4vw, 48px) 12px;
+}
+
+.for-s-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--s-card-bg);
+  border: 1px solid rgba(246, 166, 178, 0.28);
+  border-radius: var(--radius-lg);
+  padding: clamp(32px, 5vw, 58px) clamp(24px, 5vw, 64px);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: clamp(28px, 5vw, 58px);
+  box-shadow: var(--shadow-card), 0 0 50px rgba(242, 116, 139, 0.08);
+}
+
+.for-s-card::before {
+  content: 'S';
+  position: absolute;
+  right: -12px;
+  bottom: -48px;
+  font-family: var(--font-script);
+  font-size: clamp(180px, 24vw, 290px);
+  line-height: 1;
+  color: var(--s-rose);
+  opacity: 0.06;
+  pointer-events: none;
+  user-select: none;
+}
+
+.for-s-monogram-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.for-s-monogram {
+  position: relative;
+  width: clamp(150px, 18vw, 198px);
+  height: clamp(150px, 18vw, 198px);
+  border-radius: 50%;
+  border: 1px solid rgba(246, 166, 178, 0.38);
+  background: radial-gradient(circle at 40% 35%, rgba(246, 166, 178, 0.2), rgba(20, 16, 18, 0.35));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 0 48px var(--s-glow), inset 0 0 32px rgba(230, 197, 127, 0.14);
+  transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+}
+
+[data-theme="light"] .for-s-monogram {
+  background: radial-gradient(circle at 40% 35%, rgba(201, 59, 96, 0.12), rgba(255, 250, 245, 0.92));
+}
+
+.for-s-monogram:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 64px var(--s-glow-strong), inset 0 0 36px rgba(230, 197, 127, 0.24);
+}
+
+.orbit-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbit-outer {
+  inset: -12px;
+  border: 1px dashed rgba(230, 197, 127, 0.42);
+  animation: slowSpin 26s linear infinite;
+}
+
+.orbit-outer::after {
+  content: '♥';
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: var(--s-heart);
+  filter: drop-shadow(0 0 6px var(--s-glow-strong));
+}
+
+.orbit-inner {
+  inset: 10px;
+  border: 1px solid rgba(246, 166, 178, 0.28);
+  animation: slowSpin 18s linear infinite reverse;
+}
+
+.monogram-glow {
+  position: absolute;
+  inset: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--s-glow) 0%, transparent 72%);
+  opacity: 0.42;
+  animation: sGlowBreath 3.8s ease-in-out infinite;
+}
+
+.monogram-letter {
+  position: relative;
+  font-family: var(--font-script);
+  font-size: clamp(92px, 11vw, 126px);
+  line-height: 1.25;
+  padding: 0.22em 0.3em;
+  background-image: var(--s-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 18px var(--s-glow-strong));
+  transform: translate(-3px, 6px);
+}
+
+.monogram-heart {
+  position: absolute;
+  top: 24px;
+  right: 26px;
+  font-size: 20px;
+  color: var(--s-heart);
+  filter: drop-shadow(0 0 10px var(--s-glow-strong));
+  animation: heartPulse 1.8s ease-in-out infinite;
+}
+
+.for-s-tap-hint {
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--s-rose);
+  opacity: 0.85;
+}
+
+.for-s-eyebrow {
+  color: var(--s-rose);
+}
+
+.for-s-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  font-weight: 400;
+  line-height: 1.15;
+  margin-bottom: 14px;
+}
+
+.for-s-title em {
+  font-family: var(--font-script);
+  font-style: normal;
+  font-size: 1.35em;
+  padding-inline: 8px 18px;
+}
+
+.for-s-title em .s-love-cap {
+  font-family: var(--font-script);
+  font-style: normal;
+  padding: 0.08em 0.22em 0.08em 0.1em;
+}
+
+.for-s-quote {
+  font-size: 15.5px;
+  color: var(--text-muted);
+  max-width: 640px;
+  line-height: 1.75;
+  margin-bottom: 12px;
+}
+
+.for-s-bn {
+  font-family: var(--font-bn);
+  font-size: 15.5px;
+  color: var(--text);
+  opacity: 0.9;
+  max-width: 640px;
+  line-height: 1.75;
+  margin-bottom: 20px;
+}
+
+.for-s-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.love-pill {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(246, 166, 178, 0.36);
+  background: rgba(242, 116, 139, 0.09);
+  color: var(--s-rose);
+}
+
+@media (max-width: 780px) {
+  .for-s-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+  }
+  .for-s-pills {
+    justify-content: center;
+  }
+}
+
+/* Floating Heart Burst */
+.floating-heart {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  font-size: 18px;
+  will-change: transform, opacity;
+  animation: heartFloat var(--dur, 1.8s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes heartPulse {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.22); }
+  50% { transform: scale(1.04); }
+  75% { transform: scale(1.18); }
+}
+
+@keyframes sGlowBreath {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.035); }
+}
+
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes heartFloat {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.45) rotate(0deg);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx, 0px), var(--dy, -160px)) scale(var(--sc, 1.2)) rotate(var(--rot, 20deg));
+  }
+}
+
+/* Owner Verification Modal & Status Styles */
+.modal-panel-sm {
+  max-width: 480px;
+}
+
+.modal-footer-inline {
+  padding: 12px 0 0;
+  margin-top: 4px;
+}
+
+.auth-desc {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.auth-desc strong {
+  color: var(--accent);
+}
+
+.auth-error {
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(242, 116, 139, 0.5);
+  background: rgba(242, 116, 139, 0.12);
+  color: #ffb8c4;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+[data-theme="light"] .auth-error {
+  color: #8f1d38;
+  background: rgba(201, 59, 96, 0.1);
+}
+
+.auth-hint {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--text-subtle);
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.auth-hint code {
+  color: var(--accent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.owner-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(210, 178, 116, 0.4);
+  background: rgba(210, 178, 116, 0.1);
+  color: var(--accent);
+}
+
+.upload-progress {
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 500;
+}
+

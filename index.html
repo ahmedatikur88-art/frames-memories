@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Frames &amp; Memories — A Sequential HD Visual Archive</title>
-  <meta name="description" content="A curated, high-definition sequential photography archive capturing portraits, golden horizons, friendship, sports spirit, journeys, and quiet night moments." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c0c0e'/%3E%3Cpath d='M16 5l9 11-9 11L7 16z' fill='none' stroke='%23d2b274' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23d2b274'/%3E%3C/svg%3E" />
+  <title>Frames &amp; Memories — Always for S ♥</title>
+  <meta name="description" content="A curated, high-definition sequential photography archive — dedicated with endless love to S." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c0c0e'/%3E%3Cpath d='M16 3l12 13-12 13L4 16z' fill='none' stroke='%23d2b274' stroke-width='1.5'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='15' font-weight='bold' fill='%23f4a8b4'%3ES%3C/text%3E%3C/svg%3E" />
 
-  <!-- Google Fonts: Playfair Display (editorial serif), Plus Jakarta Sans (clean UI), Hind Siliguri (crisp Bengali) -->
+  <!-- Google Fonts: Playfair Display (editorial serif), Great Vibes (romantic S monogram), Plus Jakarta Sans (clean UI), Hind Siliguri (crisp Bengali) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Hind+Siliguri:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/styles.css" />
 </head>
@@ -25,14 +25,15 @@
         <span class="brand-mark" aria-hidden="true">◈</span>
         <span class="brand-text">
           <span class="brand-title">Frames &amp; Memories</span>
-          <span class="brand-sub">HD Visual Archive</span>
+          <span class="brand-sub">Always for S ♥</span>
         </span>
       </a>
 
       <nav class="header-nav" aria-label="Primary navigation">
-        <a href="#gallery" class="nav-link">Archive</a>
-        <a href="#chapters" class="nav-link">Chapters</a>
-        <button type="button" class="nav-link btn-link" id="openAddPhotosNav">+ Add Photos</button>
+        <a href="#for-s" class="nav-link"><span>For S ♥</span></a>
+        <a href="#chapters" class="nav-link"><span>Chapters</span></a>
+        <a href="#gallery" class="nav-link"><span>Archive</span></a>
+        <button type="button" class="nav-link btn-link owner-only" id="openAddPhotosNav" hidden><span>+ Add Photos</span></button>
       </nav>
 
       <div class="header-actions">
@@ -41,9 +42,13 @@
           <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
 
-        <button type="button" class="btn-primary btn-sm" id="addPhotoHeaderBtn">
+        <button type="button" class="btn-primary btn-sm owner-only" id="addPhotoHeaderBtn" hidden>
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
           <span>Add Photo</span>
+        </button>
+
+        <button type="button" class="icon-btn owner-only" id="ownerSignOutBtn" title="Sign out owner mode" aria-label="Sign out owner mode" hidden>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
         </button>
       </div>
     </div>
@@ -61,24 +66,29 @@
       </div>
 
       <div class="hero-content">
-        <p class="hero-eyebrow">Volume I · Curated HD Edition · <span id="heroCount">50</span> Frames</p>
+        <button type="button" class="hero-s-crest s-love-skip" id="heroSEmblem" aria-label="Dedicated to S with love — click for hearts" title="Forever in love with S">
+          <span class="crest-ring" aria-hidden="true"></span>
+          <span class="crest-letter" aria-hidden="true">S</span>
+          <span class="crest-heart" aria-hidden="true">♥</span>
+        </button>
+        <p class="hero-eyebrow">Dedicated to S ♥ · Volume I · <span id="heroCount">59</span> Frames</p>
         <h1 class="hero-title">
           Moments Held in<br />
           <em>Quiet Light</em>
         </h1>
         <p class="hero-desc">
-          A sequential visual story — from warm solo portraits and misty green fields to brotherhood, match days, and glowing midnight streets.
-          <span class="bn-sub">প্রতিটি মুহূর্ত, ধারাবাহিক ও স্পষ্ট এইচডি গ্যালারিতে।</span>
+          A sequential visual story filled with memories — where every shining frame celebrates the one my heart loves most: <strong>S</strong>.
+          <span class="bn-sub">প্রতিটি মুহূর্ত, প্রতিটি স্মৃতি — শুধুই <strong>S</strong>-এর জন্য গভীর ভালোবাসায় সাজানো।</span>
         </p>
 
         <div class="hero-cta-group">
           <a href="#gallery" class="btn-primary">
-            Explore the Archive
+            <span>Explore the Archive</span>
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
           </a>
           <button type="button" class="btn-ghost" id="startSlideshowBtn">
             <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-            Play Slideshow
+            <span>Play Slideshow</span>
           </button>
         </div>
       </div>
@@ -93,6 +103,37 @@
         <div class="hero-scroll-hint" aria-hidden="true">
           <span>Scroll</span>
           <span class="scroll-line"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dedicated "Always S" Love Tribute Section -->
+    <section class="for-s-section" id="for-s" aria-label="Dedicated to S">
+      <div class="for-s-card">
+        <div class="for-s-monogram-wrap">
+          <button type="button" class="for-s-monogram s-love-skip" id="dedicationSEmblem" aria-label="Send hearts to S" title="Click for a shower of love for S">
+            <span class="orbit-ring orbit-outer" aria-hidden="true"></span>
+            <span class="orbit-ring orbit-inner" aria-hidden="true"></span>
+            <span class="monogram-glow" aria-hidden="true"></span>
+            <span class="monogram-letter" aria-hidden="true">S</span>
+            <span class="monogram-heart" aria-hidden="true">♥</span>
+          </button>
+          <span class="for-s-tap-hint">Tap the S ♥</span>
+        </div>
+        <div class="for-s-copy">
+          <p class="section-eyebrow for-s-eyebrow">Always &amp; Forever · My One &amp; Only</p>
+          <h2 class="for-s-title">My Heart Loves <em>S</em></h2>
+          <p class="for-s-quote">
+            Of every letter in the world and every frame kept in this gallery, <strong>S</strong> shines the brightest — every highlight across this entire page is a quiet promise of how deeply I love <strong>S</strong>.
+          </p>
+          <p class="for-s-bn">
+            হাজারো অক্ষর ও স্মৃতির মাঝে একটি অক্ষরই আমার সবচেয়ে প্রিয় — <strong>S</strong>। এই পুরো ওয়েবসাইটের প্রতিটি উজ্জ্বল <strong>S</strong> বলে দেয়, আমি <strong>S</strong>-কে কতটা ভালোবাসি।
+          </p>
+          <div class="for-s-pills s-love-skip">
+            <span class="love-pill">♥ Always S</span>
+            <span class="love-pill">Forever Yours</span>
+            <span class="love-pill">My Quiet Light</span>
+          </div>
         </div>
       </div>
     </section>
@@ -182,15 +223,13 @@
         <div class="upload-banner-actions">
           <button type="button" class="btn-primary" id="copyShareLinkBtn">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-            Copy Gallery Link
+            <span>Copy Gallery Link</span>
           </button>
           <button type="button" class="btn-primary owner-only" id="addPhotoBannerBtn" hidden>
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-            Upload New Photos
+            <span>Upload New Photos</span>
           </button>
-          <button type="button" class="btn-ghost btn-sm owner-only" id="exportArchiveBtn" hidden>
-            Export Added Backup
-          </button>
+          <span class="owner-status-pill owner-only s-love-skip" id="ownerStatusPill" hidden>✓ Owner: @ahmedatikur88-art</span>
         </div>
       </div>
     </section>
@@ -203,9 +242,9 @@
         <span class="brand-mark" aria-hidden="true">◈</span>
         <span>Frames &amp; Memories</span>
       </div>
-      <p class="footer-copy">Curated HD Visual Archive · Personal Collection (View Only)</p>
+      <p class="footer-copy">Curated with ♥ for S · Personal Collection (View Only)</p>
       <div class="footer-right">
-        <button type="button" class="owner-unlock-btn" id="ownerModeBtn" title="Owner mode" aria-label="Owner mode">
+        <button type="button" class="owner-unlock-btn" id="ownerModeBtn" title="Owner Sign In (@ahmedatikur88-art only)" aria-label="Owner Sign In">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
         </button>
         <a href="#top" class="footer-top">Back to top ↑</a>
@@ -218,7 +257,7 @@
     <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
 
     <div class="lightbox-topbar">
-      <div class="lightbox-counter" id="lightboxCounter">01 / 50</div>
+      <div class="lightbox-counter s-love-skip" id="lightboxCounter">01 / 59</div>
       <div class="lightbox-actions">
         <button type="button" class="lb-btn" id="lbSlideshowBtn" title="Toggle Slideshow (Space)" aria-label="Play or pause slideshow">
           <svg class="icon-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
@@ -233,7 +272,7 @@
         <a class="lb-btn" id="lbDownloadBtn" download title="Download HD Photo" aria-label="Download HD photo">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         </a>
-        <button type="button" class="lb-btn" id="lbDeleteBtn" title="Delete uploaded photo" aria-label="Delete uploaded photo" hidden>
+        <button type="button" class="lb-btn" id="lbDeleteBtn" title="Delete photo from GitHub (Owner only)" aria-label="Delete photo" hidden>
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6m3 0V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/></svg>
         </button>
         <button type="button" class="lb-btn lb-close" id="lbCloseBtn" title="Close (Esc)" aria-label="Close viewer">
@@ -260,18 +299,62 @@
         <h3 class="lb-title" id="lbTitle">Title</h3>
         <p class="lb-desc" id="lbDesc">Description</p>
       </div>
-      <span class="lb-hd-badge" id="lbHdMeta">HD</span>
+      <span class="lb-hd-badge s-love-skip" id="lbHdMeta">HD</span>
     </div>
   </div>
 
-  <!-- Add Photos Studio Modal -->
+  <!-- Owner Sign-In Modal (Real GitHub API Verification) -->
+  <div class="modal" id="ownerAuthModal" role="dialog" aria-modal="true" aria-labelledby="ownerAuthTitle" hidden>
+    <div class="modal-backdrop" id="ownerAuthBackdrop"></div>
+    <div class="modal-panel modal-panel-sm">
+      <div class="modal-header">
+        <div>
+          <p class="section-eyebrow">Protected Access</p>
+          <h2 id="ownerAuthTitle" class="modal-title">Owner Verification</h2>
+        </div>
+        <button type="button" class="lb-btn" id="closeOwnerAuthModal" aria-label="Close owner sign in">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <form id="ownerAuthForm" class="modal-body" autocomplete="off">
+        <p class="auth-desc s-love-skip">
+          Only <strong>@ahmedatikur88-art</strong> can upload or remove photos on this website. Enter your GitHub Personal Access Token to verify ownership directly with GitHub.
+          <span class="bn-sub">শুধুমাত্র মালিক <strong>@ahmedatikur88-art</strong> ছবি আপলোড বা ডিলিট করতে পারবেন। অন্য কেউ পারবে না।</span>
+        </p>
+
+        <div class="form-field">
+          <label for="ownerTokenInput">GitHub Personal Access Token</label>
+          <input type="password" id="ownerTokenInput" placeholder="github_pat_... or ghp_..." required />
+        </div>
+
+        <label class="enhance-toggle">
+          <input type="checkbox" id="rememberOwnerCheck" />
+          <span>Keep me signed in on this device only</span>
+        </label>
+
+        <div class="auth-error s-love-skip" id="ownerAuthError" hidden></div>
+
+        <div class="auth-hint s-love-skip">
+          <strong>How to create your token:</strong> GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token → Repository access: <em>Only select <code>frames-memories</code></em> → Permissions: <em>Contents: Read and write</em>.
+        </div>
+
+        <div class="modal-footer modal-footer-inline">
+          <button type="button" class="btn-ghost btn-sm" id="cancelOwnerAuthBtn">Cancel</button>
+          <button type="submit" class="btn-primary btn-sm" id="verifyOwnerBtn">Verify &amp; Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Photos Studio Modal (Verified Owner Only — Publishes Live to GitHub) -->
   <div class="modal" id="uploadModal" role="dialog" aria-modal="true" aria-labelledby="uploadModalTitle" hidden>
     <div class="modal-backdrop" id="uploadModalBackdrop"></div>
     <div class="modal-panel">
       <div class="modal-header">
         <div>
-          <p class="section-eyebrow">Photo Studio</p>
-          <h2 id="uploadModalTitle" class="modal-title">Add Photos to Archive</h2>
+          <p class="section-eyebrow">Owner Photo Studio</p>
+          <h2 id="uploadModalTitle" class="modal-title">Publish Photos to Live Gallery</h2>
         </div>
         <button type="button" class="lb-btn" id="closeUploadModal" aria-label="Close upload studio">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -318,19 +401,20 @@
 
           <label class="enhance-toggle">
             <input type="checkbox" id="autoEnhanceCheck" checked />
-            <span>Apply automatic HD clarity, tone &amp; color polish before saving</span>
+            <span>Apply automatic HD clarity, tone &amp; color polish before publishing</span>
           </label>
         </div>
 
-        <p class="storage-note">
-          Added photos are stored privately inside your browser (IndexedDB) so they remain right here when you return. You can also export a backup file anytime.
+        <p class="storage-note s-love-skip">
+          Verified as <strong>@ahmedatikur88-art</strong>. Photos are uploaded straight to your GitHub repository and go live for everyone on GitHub Pages in ~30–60 seconds.
         </p>
+        <p class="upload-progress s-love-skip" id="uploadProgressText" hidden></p>
       </div>
 
       <div class="modal-footer">
         <button type="button" class="btn-ghost btn-sm" id="cancelUploadBtn">Cancel</button>
         <button type="button" class="btn-primary btn-sm" id="saveUploadBtn" disabled>
-          Save to Gallery
+          Publish to Live Gallery
         </button>
       </div>
     </div>

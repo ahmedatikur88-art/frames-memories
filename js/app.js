@@ -1,25 +1,30 @@
 /* ============================================================
    Frames & Memories — Interactive HD Archive Engine
+   - Strictly Owner-Only Publishing (GitHub API verified: @ahmedatikur88-art)
+   - Zero public uploads (100% view-only for all visitors)
+   - Romantic "S" Letter Highlight System & Heart Burst Tribute
    - Sequential Chapter Filtering, Search & Favorites
    - Editorial Masonry, Uniform Grid & Story Timeline Views
    - Fullscreen HD Lightbox with Slideshow, Zoom & Download
-   - IndexedDB Photo Upload Studio with Client-Side HD Enhance
-   - Dark / Light Theme Toggle & Backup Export
+   - Dark / Light Theme Toggle
    ============================================================ */
 
 (function () {
   'use strict';
 
-  const DB_NAME = 'FramesMemoriesDB';
-  const DB_VERSION = 1;
-  const STORE_NAME = 'userPhotos';
+  const OWNER_LOGIN = 'ahmedatikur88-art';
+  const REPO_OWNER = 'ahmedatikur88-art';
+  const REPO_NAME = 'frames-memories';
+  const REPO_BRANCH = 'main';
+  const API_BASE = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}`;
+
   const FAV_KEY = 'fm_favorites_v1';
   const THEME_KEY = 'fm_theme_v1';
+  const TOKEN_KEY = 'fm_owner_gh_token_v1';
 
   // ---- App State ----
   const state = {
-    basePhotos: window.ARCHIVE_PHOTOS || [],
-    userPhotos: [],
+    photos: Array.isArray(window.ARCHIVE_PHOTOS) ? [...window.ARCHIVE_PHOTOS] : [],
     chapters: window.ARCHIVE_CHAPTERS || [],
     activeChapter: 'all',
     searchQuery: '',
@@ -31,7 +36,8 @@
     slideshowTimer: null,
     isZoomed: false,
     pendingFiles: [],
-    isOwner: false
+    isOwner: false,
+    ownerToken: null
   };
 
   // ---- DOM References ----
@@ -43,6 +49,8 @@
     heroSlides: Array.from(document.querySelectorAll('.hero-slide')),
     heroIndicators: Array.from(document.querySelectorAll('.hero-indicators .indicator')),
     startSlideshowBtn: $('startSlideshowBtn'),
+    heroSEmblem: $('heroSEmblem'),
+    dedicationSEmblem: $('dedicationSEmblem'),
     chaptersStrip: $('chaptersStrip'),
     filterPills: $('filterPills'),
     searchInput: $('searchInput'),
@@ -71,7 +79,20 @@
     lbFavBtn: $('lbFavBtn'),
     lbDownloadBtn: $('lbDownloadBtn'),
     lbDeleteBtn: $('lbDeleteBtn'),
-    // Upload Modal (Owner Only)
+    // Owner Auth Modal
+    ownerModeBtn: $('ownerModeBtn'),
+    ownerSignOutBtn: $('ownerSignOutBtn'),
+    ownerAuthModal: $('ownerAuthModal'),
+    ownerAuthBackdrop: $('ownerAuthBackdrop'),
+    closeOwnerAuthModal: $('closeOwnerAuthModal'),
+    cancelOwnerAuthBtn: $('cancelOwnerAuthBtn'),
+    ownerAuthForm: $('ownerAuthForm'),
+    ownerTokenInput: $('ownerTokenInput'),
+    rememberOwnerCheck: $('rememberOwnerCheck'),
+    ownerAuthError: $('ownerAuthError'),
+    verifyOwnerBtn: $('verifyOwnerBtn'),
+    ownerStatusPill: $('ownerStatusPill'),
+    // Upload Modal (Verified Owner Only)
     uploadModal: $('uploadModal'),
     uploadModalBackdrop: $('uploadModalBackdrop'),
     closeUploadModal: $('closeUploadModal'),
@@ -80,7 +101,6 @@
     addPhotoHeaderBtn: $('addPhotoHeaderBtn'),
     addPhotoBannerBtn: $('addPhotoBannerBtn'),
     copyShareLinkBtn: $('copyShareLinkBtn'),
-    ownerModeBtn: $('ownerModeBtn'),
     dropzone: $('dropzone'),
     photoFileInput: $('photoFileInput'),
     uploadPreviewList: $('uploadPreviewList'),
@@ -88,8 +108,8 @@
     uploadTitle: $('uploadTitle'),
     uploadCaption: $('uploadCaption'),
     autoEnhanceCheck: $('autoEnhanceCheck'),
+    uploadProgressText: $('uploadProgressText'),
     saveUploadBtn: $('saveUploadBtn'),
-    exportArchiveBtn: $('exportArchiveBtn'),
     toast: $('toast')
   };
 
@@ -97,9 +117,19 @@
   let toastTimeout;
   function showToast(msg) {
     el.toast.textContent = msg;
+    highlightLetterS(el.toast);
     el.toast.classList.add('is-visible');
     clearTimeout(toastTimeout);
-    toastTimeout = setTimeout(() => el.toast.classList.remove('is-visible'), 2800);
+    toastTimeout = setTimeout(() => el.toast.classList.remove('is-visible'), 3200);
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
   }
 
   function getChapter(id) {
@@ -107,12 +137,117 @@
   }
 
   function allPhotos() {
-    const merged = [...state.basePhotos, ...state.userPhotos];
-    return merged.map((p, i) => ({ ...p, displaySeq: i + 1 }));
+    return state.photos.map((p, i) => ({ ...p, displaySeq: i + 1 }));
   }
 
   function padSeq(n) {
     return String(n).padStart(2, '0');
+  }
+
+  // ---- Romantic "S" Highlight Engine ----
+  const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEXTAREA', 'INPUT', 'SELECT', 'OPTION', 'CODE', 'SVG', 'PATH', 'CIRCLE', 'LINE', 'POLYLINE', 'RECT']);
+
+  function shouldSkipNode(node) {
+    let curr = node.parentNode;
+    while (curr && curr.nodeType === Node.ELEMENT_NODE) {
+      if (SKIP_TAGS.has(curr.tagName)) return true;
+      if (curr.classList.contains('s-love') || curr.classList.contains('s-love-skip')) return true;
+      curr = curr.parentNode;
+    }
+    return false;
+  }
+
+  function highlightLetterS(root) {
+    if (!root) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.nodeValue || !/[sS]/.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+        if (shouldSkipNode(node)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+
+    const textNodes = [];
+    while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+    textNodes.forEach((textNode) => {
+      const value = textNode.nodeValue;
+      const frag = document.createDocumentFragment();
+      // Split by whitespace so words containing S/s stay intact on one line
+      const tokens = value.split(/(\s+)/);
+      tokens.forEach((token) => {
+        if (!token) return;
+        if (!/[sS]/.test(token)) {
+          frag.appendChild(document.createTextNode(token));
+          return;
+        }
+        const wordSpan = document.createElement('span');
+        wordSpan.className = 's-word';
+        let lastIndex = 0;
+        const regex = /[sS]/g;
+        let match;
+        while ((match = regex.exec(token)) !== null) {
+          if (match.index > lastIndex) {
+            wordSpan.appendChild(document.createTextNode(token.slice(lastIndex, match.index)));
+          }
+          const ch = match[0];
+          const span = document.createElement('span');
+          span.className = ch === 'S' ? 's-love s-love-cap' : 's-love';
+          span.textContent = ch;
+          wordSpan.appendChild(span);
+          lastIndex = regex.lastIndex;
+        }
+        if (lastIndex < token.length) {
+          wordSpan.appendChild(document.createTextNode(token.slice(lastIndex)));
+        }
+        frag.appendChild(wordSpan);
+      });
+      textNode.parentNode.replaceChild(frag, textNode);
+    });
+  }
+
+  // ---- Interactive Heart Burst for "S" ----
+  const LOVE_MESSAGES = [
+    'Forever in love with S ♥',
+    'S — আমার সবচেয়ে প্রিয় অক্ষর ♥',
+    'Every frame shines for S ♥',
+    'Always & forever, only S ♥'
+  ];
+  let loveMsgIdx = 0;
+
+  function burstHeartsFromElement(targetEl) {
+    if (!targetEl) return;
+    const rect = targetEl.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const palette = ['#ff6b8b', '#f6a6b2', '#e6c57f', '#ffd3da', '#f2748b'];
+    const count = 14;
+
+    for (let i = 0; i < count; i++) {
+      const heart = document.createElement('span');
+      heart.className = 'floating-heart s-love-skip';
+      heart.textContent = i % 3 === 0 ? 'S♥' : '♥';
+      heart.style.left = `${cx + (Math.random() - 0.5) * 40}px`;
+      heart.style.top = `${cy + (Math.random() - 0.5) * 20}px`;
+      heart.style.color = palette[i % palette.length];
+      heart.style.fontSize = `${14 + Math.random() * 14}px`;
+      heart.style.setProperty('--dx', `${(Math.random() - 0.5) * 190}px`);
+      heart.style.setProperty('--dy', `${-110 - Math.random() * 130}px`);
+      heart.style.setProperty('--sc', `${0.85 + Math.random() * 0.7}`);
+      heart.style.setProperty('--rot', `${(Math.random() - 0.5) * 44}deg`);
+      heart.style.setProperty('--dur', `${1.4 + Math.random() * 0.8}s`);
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 2400);
+    }
+
+    showToast(LOVE_MESSAGES[loveMsgIdx % LOVE_MESSAGES.length]);
+    loveMsgIdx++;
+  }
+
+  function initLoveForS() {
+    [el.heroSEmblem, el.dedicationSEmblem].forEach((btn) => {
+      btn?.addEventListener('click', () => burstHeartsFromElement(btn));
+    });
   }
 
   // ---- Theme ----
@@ -163,62 +298,174 @@
     restart();
   }
 
-  // ---- IndexedDB for Persistent User Uploads ----
-  function openDB() {
-    return new Promise((resolve, reject) => {
-      if (!window.indexedDB) return resolve(null);
-      const req = indexedDB.open(DB_NAME, DB_VERSION);
-      req.onupgradeneeded = (e) => {
-        const db = e.target.result;
-        if (!db.objectStoreNames.contains(STORE_NAME)) {
-          db.createObjectStore(STORE_NAME, { keyPath: 'id' });
-        }
-      };
-      req.onsuccess = (e) => resolve(e.target.result);
-      req.onerror = () => reject(req.error);
-    });
+  // ---- GitHub API Helpers (Owner-Only Live Publishing) ----
+  function loadStoredToken() {
+    return sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY) || null;
   }
 
-  async function loadUserPhotos() {
-    try {
-      const db = await openDB();
-      if (!db) return;
-      return new Promise((resolve) => {
-        const tx = db.transaction(STORE_NAME, 'readonly');
-        const store = tx.objectStore(STORE_NAME);
-        const req = store.getAll();
-        req.onsuccess = () => {
-          const items = (req.result || []).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-          state.userPhotos = items;
-          resolve();
-        };
-        req.onerror = () => resolve();
-      });
-    } catch (_) {
-      state.userPhotos = [];
+  function storeToken(token, remember) {
+    sessionStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(TOKEN_KEY);
+    if (remember) {
+      localStorage.setItem(TOKEN_KEY, token);
+    } else {
+      sessionStorage.setItem(TOKEN_KEY, token);
     }
   }
 
-  async function saveUserPhotoRecord(record) {
-    const db = await openDB();
-    if (!db) throw new Error('Browser storage unavailable');
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction(STORE_NAME, 'readwrite');
-      tx.objectStore(STORE_NAME).put(record);
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => reject(tx.error);
-    });
+  function clearStoredToken() {
+    sessionStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(TOKEN_KEY);
   }
 
-  async function deleteUserPhotoRecord(id) {
-    const db = await openDB();
-    if (!db) return;
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction(STORE_NAME, 'readwrite');
-      tx.objectStore(STORE_NAME).delete(id);
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => reject(tx.error);
+  function ghHeaders(token) {
+    return {
+      Accept: 'application/vnd.github+json',
+      Authorization: `Bearer ${token}`,
+      'X-GitHub-Api-Version': '2022-11-28',
+      'Content-Type': 'application/json'
+    };
+  }
+
+  async function verifyGitHubOwner(token) {
+    const cleanToken = (token || '').trim();
+    if (!cleanToken) throw new Error('Please enter your GitHub Personal Access Token.');
+
+    const userRes = await fetch('https://api.github.com/user', {
+      headers: ghHeaders(cleanToken)
     });
+    if (!userRes.ok) {
+      throw new Error('Invalid or expired GitHub token. Please check and try again.');
+    }
+    const user = await userRes.json();
+
+    if (!user.login || user.login.toLowerCase() !== OWNER_LOGIN.toLowerCase()) {
+      throw new Error(`Access denied. Signed in as @${user.login || 'unknown'}, but only @${OWNER_LOGIN} owns this website.`);
+    }
+
+    const repoRes = await fetch(API_BASE, {
+      headers: ghHeaders(cleanToken)
+    });
+    if (!repoRes.ok) {
+      throw new Error(`Token cannot access ${REPO_OWNER}/${REPO_NAME}. Make sure it includes this repository.`);
+    }
+    const repo = await repoRes.json();
+    const canPush = Boolean(repo.permissions && (repo.permissions.push || repo.permissions.admin));
+    if (!canPush) {
+      throw new Error('Token needs Contents: Read and write permission on frames-memories.');
+    }
+
+    return user.login;
+  }
+
+  function utf8ToBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let binary = '';
+    for (let i = 0; i < bytes.length; i++) {
+      binary += String.fromCharCode(bytes[i]);
+    }
+    return btoa(binary);
+  }
+
+  function base64ToUtf8(b64) {
+    const binary = atob(b64.replace(/\s/g, ''));
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) {
+      bytes[i] = binary.charCodeAt(i);
+    }
+    return new TextDecoder().decode(bytes);
+  }
+
+  async function ghGetFile(path, token) {
+    const res = await fetch(`${API_BASE}/contents/${path}?ref=${REPO_BRANCH}`, {
+      headers: ghHeaders(token),
+      cache: 'no-store'
+    });
+    if (res.status === 404) return null;
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.message || `Failed to read ${path} from GitHub`);
+    }
+    return res.json();
+  }
+
+  async function ghPutFile(path, base64Content, message, token, sha) {
+    const body = {
+      message,
+      content: base64Content,
+      branch: REPO_BRANCH
+    };
+    if (sha) body.sha = sha;
+    const res = await fetch(`${API_BASE}/contents/${path}`, {
+      method: 'PUT',
+      headers: ghHeaders(token),
+      body: JSON.stringify(body)
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.message || `Failed to save ${path} to GitHub`);
+    }
+    return res.json();
+  }
+
+  async function ghDeleteFile(path, message, token) {
+    const existing = await ghGetFile(path, token);
+    if (!existing || !existing.sha) return;
+    const res = await fetch(`${API_BASE}/contents/${path}`, {
+      method: 'DELETE',
+      headers: ghHeaders(token),
+      body: JSON.stringify({
+        message,
+        sha: existing.sha,
+        branch: REPO_BRANCH
+      })
+    });
+    if (!res.ok && res.status !== 404) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.message || `Failed to delete ${path}`);
+    }
+  }
+
+  function formatPhotoEntry(p) {
+    const esc = (s) => JSON.stringify(String(s ?? ''));
+    return `  { id: ${esc(p.id)}, seq: ${Number(p.seq) || 1}, chapter: ${esc(p.chapter)}, src: ${esc(p.src)}, thumb: ${esc(p.thumb)}, title: ${esc(p.title)}, caption: ${esc(p.caption)}, bn: ${esc(p.bn || '')}, dims: ${esc(p.dims || '')} }`;
+  }
+
+  function appendPhotosToDataJs(sourceText, newRecords) {
+    const closingIdx = sourceText.lastIndexOf('];');
+    if (closingIdx === -1) {
+      throw new Error('Could not locate end of ARCHIVE_PHOTOS in js/photos-data.js');
+    }
+    const before = sourceText.slice(0, closingIdx).trimEnd();
+    const after = sourceText.slice(closingIdx);
+    const needsComma = before.length > 0 && !before.endsWith(',') && !before.endsWith('[');
+    const formatted = newRecords.map(formatPhotoEntry).join(',\n');
+    return `${before}${needsComma ? ',' : ''}\n${formatted}\n${after}`;
+  }
+
+  function removePhotoFromDataJs(sourceText, photoId) {
+    const lines = sourceText.split('\n');
+    const idToken = JSON.stringify(photoId);
+    const idTokenSingle = `'${photoId.replace(/'/g, "\\'")}'`;
+    const filtered = lines.filter((line) => {
+      return !(line.includes(`id: ${idToken}`) || line.includes(`id: ${idTokenSingle}`));
+    });
+    if (filtered.length === lines.length) {
+      throw new Error(`Could not find photo ${photoId} in js/photos-data.js`);
+    }
+    // Ensure the last object line before closing "];" does not keep a trailing comma
+    for (let i = filtered.length - 1; i >= 0; i--) {
+      if (filtered[i].trim() === '];') {
+        for (let j = i - 1; j >= 0; j--) {
+          if (filtered[j].trim() && !filtered[j].trim().startsWith('//')) {
+            filtered[j] = filtered[j].replace(/,\s*$/, '');
+            break;
+          }
+        }
+        break;
+      }
+    }
+    return filtered.join('\n');
   }
 
   // ---- Client-Side HD Enhancement for Newly Uploaded Photos ----
@@ -248,7 +495,6 @@
           ctx.drawImage(img, 0, 0, w, h);
           const hdUrl = canvas.toDataURL('image/jpeg', 0.9);
 
-          // Thumbnail
           const thMax = 680;
           const thScale = Math.min(1, thMax / Math.max(w, h));
           const thCanvas = document.createElement('canvas');
@@ -258,7 +504,13 @@
           tctx.drawImage(canvas, 0, 0, thCanvas.width, thCanvas.height);
           const thumbUrl = thCanvas.toDataURL('image/jpeg', 0.82);
 
-          resolve({ src: hdUrl, thumb: thumbUrl, dims: `${w}×${h}` });
+          resolve({
+            srcDataUrl: hdUrl,
+            srcBase64: hdUrl.split(',')[1],
+            thumbDataUrl: thumbUrl,
+            thumbBase64: thumbUrl.split(',')[1],
+            dims: `${w}×${h}`
+          });
         };
         img.onerror = reject;
         img.src = reader.result;
@@ -286,17 +538,19 @@
         const firstPhoto = photos.find((p) => p.chapter === ch.id);
         const cover = firstPhoto ? firstPhoto.thumb : ch.cover;
         return `
-          <button type="button" class="chapter-card" data-chapter="${ch.id}">
-            <img src="${cover}" alt="${ch.name}" loading="lazy" />
+          <button type="button" class="chapter-card" data-chapter="${escapeHtml(ch.id)}">
+            <img src="${escapeHtml(cover)}" alt="${escapeHtml(ch.name)}" loading="lazy" />
             <div class="chapter-card-overlay">
-              <span class="chapter-num">${ch.num}</span>
-              <span class="chapter-name">${ch.name}</span>
+              <span class="chapter-num">${escapeHtml(ch.num)}</span>
+              <span class="chapter-name">${escapeHtml(ch.name)}</span>
               <span class="chapter-count">${count} frame${count === 1 ? '' : 's'}</span>
             </div>
           </button>
         `;
       })
       .join('');
+
+    highlightLetterS(el.chaptersStrip);
 
     el.chaptersStrip.querySelectorAll('.chapter-card').forEach((card) => {
       card.addEventListener('click', () => {
@@ -329,9 +583,11 @@
         (p) =>
           `<button type="button" role="tab" aria-selected="${state.activeChapter === p.id}" class="pill ${
             state.activeChapter === p.id ? 'is-active' : ''
-          }" data-chapter="${p.id}">${p.label}</button>`
+          }" data-chapter="${escapeHtml(p.id)}">${escapeHtml(p.label)}</button>`
       )
       .join('');
+
+    highlightLetterS(el.filterPills);
 
     el.filterPills.querySelectorAll('.pill').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -374,6 +630,7 @@
     const total = allPhotos().length;
     el.favCount.textContent = state.favorites.size;
     el.resultsCount.textContent = `Showing ${state.filtered.length} of ${total} HD frames`;
+    highlightLetterS(el.resultsCount);
 
     el.galleryContainer.className = `gallery-container view-${state.viewMode}`;
 
@@ -389,32 +646,33 @@
         const ch = getChapter(p.chapter);
         const isFav = state.favorites.has(p.id);
         return `
-          <article class="photo-card" data-idx="${idx}" data-id="${p.id}">
-            <div class="photo-frame" role="button" tabindex="0" aria-label="Open ${p.title}">
-              <span class="photo-seq-badge">${padSeq(p.displaySeq)}</span>
-              <button type="button" class="photo-fav-btn ${isFav ? 'is-fav' : ''}" data-fav="${p.id}" aria-label="${isFav ? 'Remove from favorites' : 'Add to favorites'}" title="Favorite">
+          <article class="photo-card" data-idx="${idx}" data-id="${escapeHtml(p.id)}">
+            <div class="photo-frame" role="button" tabindex="0" aria-label="Open ${escapeHtml(p.title)}">
+              <span class="photo-seq-badge s-love-skip">${padSeq(p.displaySeq)}</span>
+              <button type="button" class="photo-fav-btn ${isFav ? 'is-fav' : ''}" data-fav="${escapeHtml(p.id)}" aria-label="${isFav ? 'Remove from favorites' : 'Add to favorites'}" title="Favorite">
                 <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
               </button>
-              <img src="${p.thumb}" alt="${p.title}" loading="lazy" decoding="async" />
+              <img src="${escapeHtml(p.thumb)}" alt="${escapeHtml(p.title)}" loading="lazy" decoding="async" />
               <div class="photo-overlay">
-                <p class="photo-overlay-chapter">${ch.num} · ${ch.name}</p>
-                <h3 class="photo-overlay-title">${p.title}</h3>
+                <p class="photo-overlay-chapter">${escapeHtml(ch.num)} · ${escapeHtml(ch.name)}</p>
+                <h3 class="photo-overlay-title">${escapeHtml(p.title)}</h3>
               </div>
             </div>
             <div class="story-details">
-              <span class="story-seq">Frame ${padSeq(p.displaySeq)} · ${ch.name}</span>
-              <h3 class="story-title">${p.title}</h3>
-              <p class="story-caption">${p.caption || ''}</p>
-              ${p.bn ? `<p class="story-bn">${p.bn}</p>` : ''}
+              <span class="story-seq">Frame ${padSeq(p.displaySeq)} · ${escapeHtml(ch.name)}</span>
+              <h3 class="story-title">${escapeHtml(p.title)}</h3>
+              <p class="story-caption">${escapeHtml(p.caption || '')}</p>
+              ${p.bn ? `<p class="story-bn">${escapeHtml(p.bn)}</p>` : ''}
               <div class="story-meta">
-                <span class="meta-tag">HD ${p.dims || ''}</span>
-                ${p.isUserAdded ? '<span class="meta-tag user-added-tag">Added by You</span>' : ''}
+                <span class="meta-tag s-love-skip">HD ${escapeHtml(p.dims || '')}</span>
               </div>
             </div>
           </article>
         `;
       })
       .join('');
+
+    highlightLetterS(el.galleryContainer);
 
     el.galleryContainer.querySelectorAll('.photo-card').forEach((card) => {
       revealObserver.observe(card);
@@ -451,8 +709,7 @@
     localStorage.setItem(FAV_KEY, JSON.stringify([...state.favorites]));
     el.favCount.textContent = state.favorites.size;
 
-    // Update visible buttons without losing scroll position
-    document.querySelectorAll(`.photo-fav-btn[data-fav="${id}"]`).forEach((b) => {
+    document.querySelectorAll(`.photo-fav-btn[data-fav="${CSS.escape(id)}"]`).forEach((b) => {
       b.classList.toggle('is-fav', state.favorites.has(id));
     });
     if (!el.lightbox.hidden && state.filtered[state.lightboxIndex]?.id === id) {
@@ -479,7 +736,9 @@
     el.lbFavBtn.classList.toggle('is-active', state.favorites.has(item.id));
     el.lbDownloadBtn.href = item.src;
     el.lbDownloadBtn.download = `${item.title.replace(/[^a-z0-9]+/gi, '_').toLowerCase()}_hd.jpg`;
-    el.lbDeleteBtn.hidden = !(state.isOwner && item.isUserAdded);
+    el.lbDeleteBtn.hidden = !state.isOwner;
+
+    highlightLetterS(el.lightbox.querySelector('.lightbox-caption'));
   }
 
   function openLightbox(idx, autoPlay = false) {
@@ -550,25 +809,56 @@
     });
 
     el.lbDeleteBtn.addEventListener('click', async () => {
-      const item = state.filtered[state.lightboxIndex];
-      if (!item || !item.isUserAdded) return;
-      if (!confirm(`Remove "${item.title}" from your archive?`)) return;
-      await deleteUserPhotoRecord(item.id);
-      state.userPhotos = state.userPhotos.filter((p) => p.id !== item.id);
-      state.favorites.delete(item.id);
-      localStorage.setItem(FAV_KEY, JSON.stringify([...state.favorites]));
-      renderChaptersStrip();
-      renderFilterPills();
-      renderGallery();
-      if (state.filtered.length === 0) closeLightbox();
-      else {
-        state.lightboxIndex = Math.min(state.lightboxIndex, state.filtered.length - 1);
-        updateLightboxView();
+      if (!state.isOwner || !state.ownerToken) {
+        showToast('Owner sign-in required.');
+        return;
       }
-      showToast('Photo removed');
+      const item = state.filtered[state.lightboxIndex];
+      if (!item) return;
+      if (!confirm(`Permanently delete "${item.title}" from your live GitHub website?`)) return;
+
+      el.lbDeleteBtn.disabled = true;
+      showToast('Deleting photo from GitHub...');
+      try {
+        const dataFile = await ghGetFile('js/photos-data.js', state.ownerToken);
+        if (!dataFile) throw new Error('Could not load js/photos-data.js');
+        const currentText = base64ToUtf8(dataFile.content);
+        const updatedText = removePhotoFromDataJs(currentText, item.id);
+        await ghPutFile(
+          'js/photos-data.js',
+          utf8ToBase64(updatedText),
+          `Owner delete: remove photo ${item.id} (${item.title})`,
+          state.ownerToken,
+          dataFile.sha
+        );
+
+        if (item.src && !item.src.startsWith('data:')) {
+          await ghDeleteFile(item.src, `Delete ${item.src}`, state.ownerToken).catch(() => {});
+        }
+        if (item.thumb && !item.thumb.startsWith('data:')) {
+          await ghDeleteFile(item.thumb, `Delete ${item.thumb}`, state.ownerToken).catch(() => {});
+        }
+
+        state.photos = state.photos.filter((p) => p.id !== item.id);
+        state.favorites.delete(item.id);
+        localStorage.setItem(FAV_KEY, JSON.stringify([...state.favorites]));
+        renderChaptersStrip();
+        renderFilterPills();
+        renderGallery();
+
+        if (state.filtered.length === 0) closeLightbox();
+        else {
+          state.lightboxIndex = Math.min(state.lightboxIndex, state.filtered.length - 1);
+          updateLightboxView();
+        }
+        showToast('Deleted from GitHub! Live site updates in ~30–60s.');
+      } catch (err) {
+        showToast(`Delete failed: ${err.message}`);
+      } finally {
+        el.lbDeleteBtn.disabled = false;
+      }
     });
 
-    // Keyboard navigation
     document.addEventListener('keydown', (e) => {
       if (el.lightbox.hidden) return;
       if (e.key === 'Escape') closeLightbox();
@@ -586,7 +876,6 @@
       }
     });
 
-    // Swipe gestures for mobile
     let touchStartX = 0;
     el.lightboxStage.addEventListener('touchstart', (e) => {
       touchStartX = e.changedTouches[0].screenX;
@@ -599,8 +888,102 @@
     }, { passive: true });
   }
 
-  // ---- Upload Studio Modal ----
+  // ---- Owner Auth Modal & Mode ----
+  function setOwnerMode(enabled, token = null, notify = true) {
+    state.isOwner = enabled;
+    state.ownerToken = enabled ? token : null;
+
+    document.querySelectorAll('.owner-only').forEach((node) => {
+      node.hidden = !enabled;
+    });
+    if (el.ownerModeBtn) {
+      el.ownerModeBtn.classList.toggle('is-active', enabled);
+      el.ownerModeBtn.title = enabled
+        ? `Owner verified (@${OWNER_LOGIN}) — click to manage`
+        : `Owner Sign In (@${OWNER_LOGIN} only)`;
+    }
+    if (!el.lightbox.hidden) {
+      el.lbDeleteBtn.hidden = !enabled;
+    }
+    if (notify) {
+      showToast(enabled ? `Welcome back, @${OWNER_LOGIN}! Owner mode active.` : 'Signed out — public view-only mode.');
+    }
+  }
+
+  function openOwnerAuthModal() {
+    el.ownerAuthError.hidden = true;
+    el.ownerAuthError.textContent = '';
+    el.ownerTokenInput.value = '';
+    el.ownerAuthModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => el.ownerTokenInput.focus(), 60);
+  }
+
+  function closeOwnerAuthModal() {
+    el.ownerAuthModal.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  function initOwnerAuth() {
+    el.ownerModeBtn?.addEventListener('click', () => {
+      if (state.isOwner) {
+        openUploadModal();
+      } else {
+        openOwnerAuthModal();
+      }
+    });
+
+    el.ownerSignOutBtn?.addEventListener('click', () => {
+      clearStoredToken();
+      setOwnerMode(false, null, true);
+    });
+
+    [el.closeOwnerAuthModal, el.cancelOwnerAuthBtn, el.ownerAuthBackdrop].forEach((node) => {
+      node?.addEventListener('click', closeOwnerAuthModal);
+    });
+
+    el.ownerAuthForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const token = el.ownerTokenInput.value.trim();
+      const remember = el.rememberOwnerCheck.checked;
+      el.ownerAuthError.hidden = true;
+      el.verifyOwnerBtn.disabled = true;
+      el.verifyOwnerBtn.textContent = 'Verifying with GitHub...';
+
+      try {
+        await verifyGitHubOwner(token);
+        storeToken(token, remember);
+        setOwnerMode(true, token, true);
+        closeOwnerAuthModal();
+      } catch (err) {
+        el.ownerAuthError.textContent = err.message || 'Verification failed.';
+        el.ownerAuthError.hidden = false;
+      } finally {
+        el.verifyOwnerBtn.disabled = false;
+        el.verifyOwnerBtn.textContent = 'Verify & Unlock';
+      }
+    });
+
+    // Silently re-verify saved token if present on this device
+    const savedToken = loadStoredToken();
+    if (savedToken) {
+      verifyGitHubOwner(savedToken)
+        .then(() => setOwnerMode(true, savedToken, false))
+        .catch(() => {
+          clearStoredToken();
+          setOwnerMode(false, null, false);
+        });
+    }
+  }
+
+  // ---- Upload Studio Modal (Verified Owner -> Live GitHub Commit) ----
   function openUploadModal() {
+    if (!state.isOwner || !state.ownerToken) {
+      openOwnerAuthModal();
+      return;
+    }
+    el.uploadProgressText.hidden = true;
+    el.uploadProgressText.textContent = '';
     el.uploadModal.hidden = false;
     document.body.style.overflow = 'hidden';
   }
@@ -608,10 +991,13 @@
   function closeUploadModal() {
     el.uploadModal.hidden = true;
     document.body.style.overflow = '';
+    state.pendingFiles.forEach((item) => URL.revokeObjectURL(item.previewUrl));
     state.pendingFiles = [];
     el.photoFileInput.value = '';
     el.uploadTitle.value = '';
     el.uploadCaption.value = '';
+    el.uploadProgressText.hidden = true;
+    el.saveUploadBtn.textContent = 'Publish to Live Gallery';
     renderUploadPreviews();
   }
 
@@ -620,12 +1006,13 @@
       el.uploadPreviewList.hidden = true;
       el.uploadPreviewList.innerHTML = '';
       el.saveUploadBtn.disabled = true;
+      el.saveUploadBtn.textContent = 'Publish to Live Gallery';
       return;
     }
 
     el.uploadPreviewList.hidden = false;
     el.saveUploadBtn.disabled = false;
-    el.saveUploadBtn.textContent = `Save ${state.pendingFiles.length} Photo${state.pendingFiles.length > 1 ? 's' : ''}`;
+    el.saveUploadBtn.textContent = `Publish ${state.pendingFiles.length} Photo${state.pendingFiles.length > 1 ? 's' : ''} Live`;
 
     el.uploadPreviewList.innerHTML = state.pendingFiles
       .map(
@@ -680,65 +1067,91 @@
     });
 
     el.saveUploadBtn.addEventListener('click', async () => {
+      if (!state.isOwner || !state.ownerToken) {
+        openOwnerAuthModal();
+        return;
+      }
       if (!state.pendingFiles.length) return;
+
       el.saveUploadBtn.disabled = true;
-      el.saveUploadBtn.textContent = 'Enhancing & Saving...';
+      el.uploadProgressText.hidden = false;
+      el.saveUploadBtn.textContent = 'Publishing...';
 
       const chapter = el.uploadChapter.value;
       const customTitle = el.uploadTitle.value.trim();
       const customCaption = el.uploadCaption.value.trim();
       const autoEnhance = el.autoEnhanceCheck.checked;
-      let addedCount = 0;
+      const newRecords = [];
+      const localPreviewMap = {};
 
-      for (let i = 0; i < state.pendingFiles.length; i++) {
-        const { file, previewUrl } = state.pendingFiles[i];
-        try {
+      try {
+        for (let i = 0; i < state.pendingFiles.length; i++) {
+          const { file } = state.pendingFiles[i];
+          el.uploadProgressText.textContent = `Enhancing & uploading ${i + 1} of ${state.pendingFiles.length} to GitHub...`;
+
           const processed = await processUploadedImage(file, autoEnhance);
+          const slug = `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+          const id = `u_${slug}`;
+          const srcPath = `assets/photos/photo_${slug}.jpg`;
+          const thumbPath = `assets/thumbs/photo_${slug}.jpg`;
           const cleanName = file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ');
+          const title = customTitle
+            ? (state.pendingFiles.length > 1 ? `${customTitle} (${i + 1})` : customTitle)
+            : (cleanName || 'New Moment');
+
+          await ghPutFile(srcPath, processed.srcBase64, `Add HD photo: ${title}`, state.ownerToken);
+          await ghPutFile(thumbPath, processed.thumbBase64, `Add thumbnail: ${title}`, state.ownerToken);
+
           const record = {
-            id: `u_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+            id,
+            seq: state.photos.length + newRecords.length + 1,
             chapter,
-            src: processed.src,
-            thumb: processed.thumb,
+            src: srcPath,
+            thumb: thumbPath,
             dims: processed.dims,
-            title: customTitle ? (state.pendingFiles.length > 1 ? `${customTitle} (${i + 1})` : customTitle) : cleanName || 'New Moment',
-            caption: customCaption || 'Added directly to the living archive.',
-            bn: '',
-            isUserAdded: true,
-            createdAt: Date.now() + i
+            title,
+            caption: customCaption || 'Added to the archive with love for S.',
+            bn: ''
           };
-          await saveUserPhotoRecord(record);
-          state.userPhotos.push(record);
-          URL.revokeObjectURL(previewUrl);
-          addedCount++;
-        } catch (err) {
-          console.error('Upload error:', err);
+          newRecords.push(record);
+          localPreviewMap[id] = { src: processed.srcDataUrl, thumb: processed.thumbDataUrl };
         }
-      }
 
-      closeUploadModal();
-      state.activeChapter = chapter;
-      renderChaptersStrip();
-      renderFilterPills();
-      renderGallery();
-      $('gallery').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      showToast(`Added ${addedCount} HD photo${addedCount === 1 ? '' : 's'} to archive!`);
-    });
+        el.uploadProgressText.textContent = 'Updating archive index (js/photos-data.js)...';
+        const dataFile = await ghGetFile('js/photos-data.js', state.ownerToken);
+        if (!dataFile) throw new Error('Could not read js/photos-data.js from GitHub.');
+        const currentText = base64ToUtf8(dataFile.content);
+        const updatedText = appendPhotosToDataJs(currentText, newRecords);
+        await ghPutFile(
+          'js/photos-data.js',
+          utf8ToBase64(updatedText),
+          `Publish ${newRecords.length} new photo${newRecords.length > 1 ? 's' : ''} to archive`,
+          state.ownerToken,
+          dataFile.sha
+        );
 
-    // Export Backup of user-added photos
-    el.exportArchiveBtn.addEventListener('click', () => {
-      if (!state.userPhotos.length) {
-        showToast('No newly uploaded photos to export yet.');
-        return;
+        // Immediately display using local enhanced data URLs while GitHub Pages deploys
+        newRecords.forEach((rec) => {
+          state.photos.push({
+            ...rec,
+            src: localPreviewMap[rec.id].src,
+            thumb: localPreviewMap[rec.id].thumb
+          });
+        });
+
+        closeUploadModal();
+        state.activeChapter = chapter;
+        renderChaptersStrip();
+        renderFilterPills();
+        renderGallery();
+        $('gallery').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showToast(`Published ${newRecords.length} HD photo${newRecords.length > 1 ? 's' : ''} live! (~30–60s to sync)`);
+      } catch (err) {
+        console.error('Publish error:', err);
+        el.uploadProgressText.textContent = `Error: ${err.message}`;
+        el.saveUploadBtn.disabled = false;
+        el.saveUploadBtn.textContent = 'Retry Publish';
       }
-      const blob = new Blob([JSON.stringify(state.userPhotos, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `frames-memories-added-backup.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Backup exported!');
     });
   }
 
@@ -788,57 +1201,27 @@
       const shareUrl = `${window.location.origin}${window.location.pathname}`;
       try {
         await navigator.clipboard.writeText(shareUrl);
-        showToast('Gallery link copied! Share it with friends.');
+        showToast('Gallery link copied! Share it with love ♥');
       } catch (_) {
         prompt('Copy this gallery link:', shareUrl);
       }
     });
   }
 
-  // ---- Owner Mode (keeps public view 100% clean & view-only) ----
-  function setOwnerMode(enabled, notify = true) {
-    state.isOwner = enabled;
-    document.querySelectorAll('.owner-only').forEach((node) => {
-      node.hidden = !enabled;
-    });
-    if (el.ownerModeBtn) {
-      el.ownerModeBtn.classList.toggle('is-active', enabled);
-      el.ownerModeBtn.title = enabled ? 'Owner mode active (click to hide)' : 'Owner mode';
-    }
-    if (notify) {
-      showToast(enabled ? 'Owner mode enabled — upload controls visible' : 'Public view-only mode');
-    }
-  }
-
-  function initOwnerMode() {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('owner') === '1' || params.get('admin') === '1') {
-      setOwnerMode(true, false);
-    }
-    el.ownerModeBtn?.addEventListener('click', () => {
-      setOwnerMode(!state.isOwner, true);
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'u') {
-        e.preventDefault();
-        setOwnerMode(!state.isOwner, true);
-      }
-    });
-  }
-
   // ---- Init ----
-  async function init() {
+  function init() {
     initTheme();
     initHeaderScroll();
     initHeroCarousel();
+    initLoveForS();
     initLightbox();
+    initOwnerAuth();
     initUploadStudio();
     initControls();
-    initOwnerMode();
-    await loadUserPhotos();
     renderChaptersStrip();
     renderFilterPills();
     renderGallery();
+    highlightLetterS(document.body);
   }
 
   if (document.readyState === 'loading') {
