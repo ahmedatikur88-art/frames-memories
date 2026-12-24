@@ -168,23 +168,27 @@
       </div>
     </section>
 
-    <!-- Call-to-action Section: Grow Your Archive -->
-    <section class="upload-banner" aria-label="Add more photos">
+    <!-- Share Archive Banner (clean public view) -->
+    <section class="upload-banner" aria-label="Share archive">
       <div class="upload-banner-inner">
         <div>
-          <p class="section-eyebrow">Living Archive</p>
-          <h2 class="upload-banner-title">Keep Adding Your New Moments</h2>
+          <p class="section-eyebrow">Curated Edition</p>
+          <h2 class="upload-banner-title">Share This Visual Archive</h2>
           <p class="upload-banner-desc">
-            Upload new photos directly from your phone or computer. Every new photo is enhanced right in your browser, added in sequence to the chapter you choose, and saved automatically.
-            <span class="bn-sub">নতুন ছবি যোগ করুন, পছন্দমতো চ্যাপ্টার ও নাম দিন — সাথে সাথেই গ্যালারিতে যুক্ত হবে।</span>
+            Every frame in this gallery has been carefully enhanced in HD and sequenced into six chapters. Copy the link below to share it with friends.
+            <span class="bn-sub">প্রতিটি ছবি যত্নসহকারে সাজানো — নিচের লিংকটি কপি করে বন্ধুদের সাথে শেয়ার করুন।</span>
           </p>
         </div>
         <div class="upload-banner-actions">
-          <button type="button" class="btn-primary" id="addPhotoBannerBtn">
+          <button type="button" class="btn-primary" id="copyShareLinkBtn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            Copy Gallery Link
+          </button>
+          <button type="button" class="btn-primary owner-only" id="addPhotoBannerBtn" hidden>
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
             Upload New Photos
           </button>
-          <button type="button" class="btn-ghost btn-sm" id="exportArchiveBtn">
+          <button type="button" class="btn-ghost btn-sm owner-only" id="exportArchiveBtn" hidden>
             Export Added Backup
           </button>
         </div>
@@ -199,8 +203,13 @@
         <span class="brand-mark" aria-hidden="true">◈</span>
         <span>Frames &amp; Memories</span>
       </div>
-      <p class="footer-copy">Curated HD Visual Archive · Built to be published &amp; grown over time.</p>
-      <a href="#top" class="footer-top">Back to top ↑</a>
+      <p class="footer-copy">Curated HD Visual Archive · Personal Collection (View Only)</p>
+      <div class="footer-right">
+        <button type="button" class="owner-unlock-btn" id="ownerModeBtn" title="Owner mode" aria-label="Owner mode">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </button>
+        <a href="#top" class="footer-top">Back to top ↑</a>
+      </div>
     </div>
   </footer>
 

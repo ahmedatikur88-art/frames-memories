@@ -1111,6 +1111,38 @@ a {
   color: var(--text);
 }
 
+.owner-only[hidden] {
+  display: none !important;
+}
+
+.footer-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.owner-unlock-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-subtle);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0.45;
+  transition: opacity 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.owner-unlock-btn:hover,
+.owner-unlock-btn.is-active {
+  opacity: 1;
+  color: var(--accent);
+  border-color: var(--border-strong);
+}
+
 .footer-top:hover {
   color: var(--accent);
 }

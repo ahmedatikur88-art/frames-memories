@@ -30,7 +30,8 @@
     lightboxIndex: -1,
     slideshowTimer: null,
     isZoomed: false,
-    pendingFiles: []
+    pendingFiles: [],
+    isOwner: false
   };
 
   // ---- DOM References ----
@@ -70,7 +71,7 @@
     lbFavBtn: $('lbFavBtn'),
     lbDownloadBtn: $('lbDownloadBtn'),
     lbDeleteBtn: $('lbDeleteBtn'),
-    // Upload Modal
+    // Upload Modal (Owner Only)
     uploadModal: $('uploadModal'),
     uploadModalBackdrop: $('uploadModalBackdrop'),
     closeUploadModal: $('closeUploadModal'),
@@ -78,6 +79,8 @@
     openAddPhotosNav: $('openAddPhotosNav'),
     addPhotoHeaderBtn: $('addPhotoHeaderBtn'),
     addPhotoBannerBtn: $('addPhotoBannerBtn'),
+    copyShareLinkBtn: $('copyShareLinkBtn'),
+    ownerModeBtn: $('ownerModeBtn'),
     dropzone: $('dropzone'),
     photoFileInput: $('photoFileInput'),
     uploadPreviewList: $('uploadPreviewList'),
@@ -476,7 +479,7 @@
     el.lbFavBtn.classList.toggle('is-active', state.favorites.has(item.id));
     el.lbDownloadBtn.href = item.src;
     el.lbDownloadBtn.download = `${item.title.replace(/[^a-z0-9]+/gi, '_').toLowerCase()}_hd.jpg`;
-    el.lbDeleteBtn.hidden = !item.isUserAdded;
+    el.lbDeleteBtn.hidden = !(state.isOwner && item.isUserAdded);
   }
 
   function openLightbox(idx, autoPlay = false) {
@@ -780,6 +783,47 @@
       if (!state.filtered.length) return;
       openLightbox(0, true);
     });
+
+    el.copyShareLinkBtn?.addEventListener('click', async () => {
+      const shareUrl = `${window.location.origin}${window.location.pathname}`;
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        showToast('Gallery link copied! Share it with friends.');
+      } catch (_) {
+        prompt('Copy this gallery link:', shareUrl);
+      }
+    });
+  }
+
+  // ---- Owner Mode (keeps public view 100% clean & view-only) ----
+  function setOwnerMode(enabled, notify = true) {
+    state.isOwner = enabled;
+    document.querySelectorAll('.owner-only').forEach((node) => {
+      node.hidden = !enabled;
+    });
+    if (el.ownerModeBtn) {
+      el.ownerModeBtn.classList.toggle('is-active', enabled);
+      el.ownerModeBtn.title = enabled ? 'Owner mode active (click to hide)' : 'Owner mode';
+    }
+    if (notify) {
+      showToast(enabled ? 'Owner mode enabled — upload controls visible' : 'Public view-only mode');
+    }
+  }
+
+  function initOwnerMode() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('owner') === '1' || params.get('admin') === '1') {
+      setOwnerMode(true, false);
+    }
+    el.ownerModeBtn?.addEventListener('click', () => {
+      setOwnerMode(!state.isOwner, true);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'u') {
+        e.preventDefault();
+        setOwnerMode(!state.isOwner, true);
+      }
+    });
   }
 
   // ---- Init ----
@@ -790,6 +834,7 @@
     initLightbox();
     initUploadStudio();
     initControls();
+    initOwnerMode();
     await loadUserPhotos();
     renderChaptersStrip();
     renderFilterPills();
