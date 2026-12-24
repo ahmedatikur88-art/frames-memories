@@ -102,6 +102,7 @@ window.ARCHIVE_PHOTOS = [
   { id: 'p39', seq: 30, chapter: 'friends', src: 'assets/photos/photo_39.jpg', thumb: 'assets/thumbs/photo_39.jpg', title: 'Golden Hour Duo', caption: 'Classic panjabis lit warmly by afternoon sun.', bn: 'বিকেলের সোনালী আলোয় দুই ভাই।', dims: '1080×1440' },
   { id: 'p52', seq: 31, chapter: 'friends', src: 'assets/photos/photo_52.jpg', thumb: 'assets/thumbs/photo_52.jpg', title: 'Eid Day Brotherhood', caption: 'Traditional attire and warm festive smiles together.', bn: 'ঈদের দিনে টুপি-পাঞ্জাবিতে ভাইদের সাথে।', dims: '1440×1080' },
   { id: 'p57', seq: 32, chapter: 'friends', src: 'assets/photos/photo_57.jpg', thumb: 'assets/thumbs/photo_57.jpg', title: 'Four Friends Corridor', caption: 'Candid group selfie capturing the everyday crew.', bn: 'চার বন্ধুর এক সাথে হাসিমুখের আড্ডা।', dims: '1440×810' },
+  { id: 'p60', seq: 33, chapter: 'friends', src: 'assets/photos/photo_60.jpg', thumb: 'assets/thumbs/photo_60.jpg', title: '🫀🫀', caption: '🫀🫀', bn: '🫀🫀', dims: '407×1024' },
 
   // ---- Chapter IV: Sports & Field Spirit (6) ----
   { id: 'p04', seq: 33, chapter: 'sports', src: 'assets/photos/photo_04.jpg', thumb: 'assets/thumbs/photo_04.jpg', title: 'Turf Partners', caption: 'Red and white kits glowing under the indoor stadium lights.', bn: 'ইনডোর টার্ফে জার্সি ও জয়ের স্পিরিট।', dims: '1080×1440' },

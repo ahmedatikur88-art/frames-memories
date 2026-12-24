@@ -1208,6 +1208,44 @@
     });
   }
 
+  // ---- Background Music (Invisible Continuous Loop: suniya.mp3) ----
+  function initBackgroundMusic() {
+    const audio = $('bgAudio');
+    if (!audio) return;
+
+    audio.loop = true;
+    audio.volume = 0.65;
+
+    const unlockEvents = ['pointerdown', 'touchstart', 'click', 'keydown'];
+
+    function removeUnlockListeners() {
+      unlockEvents.forEach((evt) => document.removeEventListener(evt, handleUnlock, true));
+    }
+
+    async function tryPlay() {
+      try {
+        await audio.play();
+        removeUnlockListeners();
+      } catch (_) {
+        // Browser blocked unmuted autoplay; will unlock automatically on first interaction
+      }
+    }
+
+    function handleUnlock() {
+      tryPlay();
+    }
+
+    unlockEvents.forEach((evt) => document.addEventListener(evt, handleUnlock, { passive: true, capture: true }));
+
+    // Guarantee continuous loop playback
+    audio.addEventListener('ended', () => {
+      audio.currentTime = 0;
+      tryPlay();
+    });
+
+    tryPlay();
+  }
+
   // ---- Init ----
   function init() {
     initTheme();
@@ -1218,6 +1256,7 @@
     initOwnerAuth();
     initUploadStudio();
     initControls();
+    initBackgroundMusic();
     renderChaptersStrip();
     renderFilterPills();
     renderGallery();
